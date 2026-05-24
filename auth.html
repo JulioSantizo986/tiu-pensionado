@@ -4,14 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Autenticación - Hospedaje Sereno</title>
-    <!-- Tipografía moderna -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- Archivo CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="auth-page">
 
-    <!-- Encabezado (Header) -->
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo">TÍU PENSIONADO</a>
@@ -33,18 +30,15 @@
                 </button>
                 <div id="user-dropdown" class="user-dropdown hidden">
                     <ul id="dropdown-content">
-                        <!-- El contenido se inyecta dinámicamente con JS -->
                     </ul>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Vista de Autenticación -->
     <div class="auth-wrapper">
         <div class="auth-container">
-            
-            <!-- Formulario de Inicio de Sesión -->
+
             <div class="auth-form" id="login">
                 <h2>Iniciar Sesión</h2>
                 <p>Bienvenido de nuevo, ingresa tus datos.</p>
@@ -67,7 +61,6 @@
 </button>
             </div>
 
-            <!-- Formulario de Registro -->
             <div class="auth-form" id="registro">
                 <h2>Registrarse</h2>
                 <p>Crea una cuenta para reservar tu habitación.</p>
@@ -112,10 +105,6 @@
         const auth = getAuth(app);
         const googleProvider = new GoogleAuthProvider();
 
-        /* -------------------------------------
-           1) Lógica del Menú de Usuario
-           ------------------------------------- */
-        // Hamburguesa
         const hamburgerBtn = document.getElementById('hamburger-btn');
         const mainNav = document.getElementById('main-nav');
         if (hamburgerBtn && mainNav) {
@@ -148,22 +137,16 @@
             });
         }
 
-        // El dropdown en auth.html siempre muestra solo "Inicio" cuando no hay sesión
         if (dropdownContent) {
             dropdownContent.innerHTML = `<li><a href="index.html">Volver al inicio</a></li>`;
         }
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                // Si ya tiene sesión activa, redirigir al inicio
                 window.location.href = "index.html";
             }
-            // Si no hay sesión, dejar que el usuario use los formularios
         });
 
-        /* -------------------------------------
-           2) Lógica de Formularios (Login/Registro)
-           ------------------------------------- */
         function showError(elementId, message) {
             const el = document.getElementById(elementId);
             if (el) { el.textContent = message; el.style.display = 'block'; }
@@ -241,8 +224,6 @@
         }
     </script>
 
-<!-- Start of HubSpot Embed Code -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/50130673.js"></script>
-<!-- End of HubSpot Embed Code -->
 </body>
 </html>

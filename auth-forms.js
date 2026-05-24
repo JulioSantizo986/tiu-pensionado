@@ -1,14 +1,13 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    // 1. IMPORTACIONES ACTUALIZADAS (Añadido GoogleAuthProvider y signInWithPopup)
-    import { 
-        getAuth, 
-        onAuthStateChanged, 
-        signOut, 
-        signInWithEmailAndPassword, 
-        createUserWithEmailAndPassword, 
+    import {
+        getAuth,
+        onAuthStateChanged,
+        signOut,
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword,
         updateProfile,
         GoogleAuthProvider,
-        signInWithPopup 
+        signInWithPopup
     } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
     const firebaseConfig = {
@@ -19,12 +18,11 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
         messagingSenderId: "921716482924",
         appId:             "1:921716482924:web:dcaf29bb06fad1e0904949"
     };
-    
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    const googleProvider = new GoogleAuthProvider(); // Proveedor de Google
+    const googleProvider = new GoogleAuthProvider();
 
-    /* --- Lógica del Menú de Usuario (Igual que antes) --- */
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const mainNav = document.getElementById('main-nav');
     if (hamburgerBtn && mainNav) {
@@ -56,7 +54,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
         }
     });
 
-    /* --- Lógica de Formularios (Email/Password) --- */
     function showError(elementId, message) {
         const el = document.getElementById(elementId);
         if (el) { el.textContent = message; el.style.display = 'block'; }
@@ -82,13 +79,11 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
         });
     }
 
-    // --- NUEVA LÓGICA DE GOOGLE ---
     const btnGoogle = document.getElementById('google-login');
     if (btnGoogle) {
         btnGoogle.addEventListener('click', async () => {
             try {
                 await signInWithPopup(auth, googleProvider);
-                // El onAuthStateChanged de arriba se encargará de redirigir
             } catch (error) {
                 if (error.code !== 'auth/cancelled-popup-request') {
                     alert("Error con Google: " + error.message);
@@ -97,7 +92,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
         });
     }
 
-    /* --- Registro Manual --- */
     const formRegister = document.getElementById('form-registro');
     if (formRegister) {
         formRegister.addEventListener('submit', async (e) => {

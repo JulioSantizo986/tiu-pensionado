@@ -13,8 +13,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 
-// Lógica de interfaz compartida (Menú de Usuario)
-// Al usar <script type="module">, el DOM ya está listo cuando este código se ejecuta.
 const userBtn = document.getElementById('user-menu-btn');
 const userDropdown = document.getElementById('user-dropdown');
 const dropdownContent = document.getElementById('dropdown-content');
